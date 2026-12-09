@@ -4,8 +4,10 @@
 // hide. The title screen prints the deployed commit, so a mismatch is visible.
 // v5 invalidates the prior unversioned hero GLB after its atlas repair.
 // v6 adds the PNG Home Screen icon to the shell.
+// v7 revalidates the page on every launch, so a new build shows at once rather than
+// after the host's ten-minute HTTP cache expires.
 // Cache activation leaves IndexedDB profiles/photos untouched.
-const CACHE = 'neighbourhood-v6';
+const CACHE = 'neighbourhood-v7';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
@@ -34,7 +36,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).catch(() => caches.match('./index.html')));
+    event.respondWith(fetch(request, { cache: 'no-cache' }).catch(() => caches.match('./index.html')));
     return;
   }
 
