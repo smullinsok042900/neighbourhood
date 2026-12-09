@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "verifiedAt": "2026-12-02",
+  "purpose": "Public body-reference photographs; not owner-specific scans or calibrated multi-view ground truth",
+  "references": [
+    {
+      "file": "monte-carlo-2000-2005-silver.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:2000-2005_Chevrolet_Monte_Carlo.jpg",
+      "author": "IFCAR",
+      "license": "Public domain (PD-self)",
+      "changes": "Local filename only; original JPEG bytes",
+      "view": "front-left-three-quarter",
+      "note": "SS example",
+      "width": 2466,
+      "height": 1290,
+      "bytes": 242413,
+      "sha256": "0658cb172966f268cf0d27df1888eb430cb2f8514afd0adf2d4bfb8d6899801a"
+    },
+    {
+      "file": "monte-carlo-2000-2005-white.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:00-05_Chevrolet_Monte_Carlo.jpg",
+      "author": "IFCAR",
+      "license": "Public domain (PD-self)",
+      "changes": "Local filename only; original JPEG bytes",
+      "view": "front-right-three-quarter",
+      "note": "trim not inferred",
+      "width": 2544,
+      "height": 1460,
+      "bytes": 270567,
+      "sha256": "d22776c417ef19831031a4e02cd36cad1ea4aa0cff8205cc86a123d4007e71aa"
+    },
+    {
+      "file": "monte-carlo-2004-2005-ss-silver.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:04-05_Chevrolet_Monte_Carlo_SS.jpg",
+      "author": "IFCAR",
+      "license": "Public domain (PD-self)",
+      "changes": "Local filename only; original JPEG bytes",
+      "view": "front-left-near-side-three-quarter",
+      "note": "SS example",
+      "width": 1111,
+      "height": 476,
+      "bytes": 73615,
+      "sha256": "ed302c9d40e1c23097a518ebf3bda432f399884aaf4b298ec697ad23786d9330"
+    },
+    {
+      "file": "monte-carlo-2000-2005-yellow.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:ChevroletMonteCarlo.jpg",
+      "author": "IFCAR",
+      "license": "Public domain (PD-self)",
+      "changes": "Local filename only; original JPEG bytes",
+      "view": "front-left-three-quarter",
+      "note": "SS example",
+      "width": 1251,
+      "height": 516,
+      "bytes": 99347,
+      "sha256": "81e8470d140f5aece4e2daa5f673a89809861e5e3c98ec55728e5b4527bcebae"
+    },
+    {
+      "file": "monte-carlo-2000-2005-ls.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Chevrolet_Monte_Carlo_LS.jpg",
+      "author": "IFCAR",
+      "license": "Public domain (PD-self)",
+      "changes": "Local filename only; original JPEG bytes",
+      "view": "front-left-three-quarter",
+      "note": "LS example",
+      "width": 2376,
+      "height": 1357,
+      "bytes": 238022,
+      "sha256": "34a9f9641b5f4f99b717332f0731aef4dd874917ccf9984320f02c06e2beb237"
+    },
+    {
+      "file": "ferrari-458-italia-2011.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ferrari_458_Italia_--_05-18-2011.jpg",
+      "author": "IFCAR",
+      "license": "Public domain (PD-self)",
+      "changes": "Local filename only; original JPEG bytes",
+      "view": "front-left-three-quarter",
+      "note": "stock Ferrari 458 Italia",
+      "width": 1960,
+      "height": 1008,
+      "bytes": 1328226,
+      "sha256": "5560834fda0bf4770b04ba47139cf79098a45e4e10d58a4d09becc062719b03e"
+    }
+  ]
+}

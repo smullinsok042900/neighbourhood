@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-27T17:47:44.024Z",
+  "models": {
+    "character-man-opt": {
+      "name": "character-man-opt",
+      "category": "characters",
+      "file": "characters/character-man-opt.glb",
+      "bytes": 4149688,
+      "sha256": "e6f1ddf2a92b6d4359a6cc171bf69c6840a4d23901083e1434f25f7daa000151",
+      "triangles": 73454,
+      "meshes": 1,
+      "nodes": 26,
+      "materials": [
+        "Material_0"
+      ],
+      "hasPbr": true,
+      "animations": [
+        "run",
+        "walk"
+      ],
+      "skins": 1,
+      "images": [
+        {
+          "name": "rig_normal",
+          "mimeType": "image/webp",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp"
+        },
+        {
+          "name": "rig_basecolor",
+          "mimeType": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "format": "png"
+        },
+        {
+          "name": "rig_metallic-rig_roughness",
+          "mimeType": "image/webp",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp"
+        }
+      ],
+      "generator": "glTF-Transform v4.5.1",
+      "importedAt": "2026-11-27T17:33:43.472Z",
+      "lods": [],
+      "warnings": []
+    },
+    "vehicle-ferrari-458": {
+      "name": "vehicle-ferrari-458",
+      "category": "vehicles",
+      "file": "vehicles/ferrari.glb",
+      "bytes": 1681572,
+      "sha256": "cafe3f48da6797aa9bde75ca768bc5b57db366575fd233e90df186ae988a876e",
+      "triangles": 358788,
+      "meshes": 51,
+      "nodes": 58,
+      "materials": [
+        "Leather_red",
+        "Taillight_Glass",
+        "plastic_gray",
+        "metal_gray",
+        "Projector_Glass",
+        "Turn_Signal_LED",
+        "Leather",
+        "Interior_dark",
+        "Tires",
+        "Glass_Gray",
+        "metal_chrome",
+        "Carpet",
+        "Carbon_Fiber",
+        "Interior_light",
+        "Body_Color",
+        "_0098_DodgerBlue",
+        "Ferrari_Yellow"
+      ],
+      "hasPbr": true,
+      "animations": [],
+      "skins": 0,
+      "images": [],
+      "generator": "FBX2glTF",
+      "provenance": {
+        "source": "https://threejs.org/examples/models/gltf/ferrari.glb",
+        "author": "vicent091036",
+        "license": "CC BY 4.0"
+      },
+      "compression": "KHR_draco_mesh_compression",
+      "importedAt": "2026-11-27T17:58:39.932Z",
+      "lods": [],
+      "warnings": []
+    }
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0a0d12" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Neighbourhood" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <title>Neighbourhood — Real World Open World</title>
+    <script type="module" crossorigin src="./assets/index-LifAKEJy.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-B6xG7f33.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BkbwHATn.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" touch-action="none"></canvas>
+
+      <!-- Boot / loading -->
+      <div id="boot" class="overlay">
+        <div class="boot-inner">
+          <div class="brand">
+            <span class="brand-mark"></span>
+            <h1>NEIGHBOURHOOD</h1>
+            <p class="brand-sub">Real world. Your world.</p>
+          </div>
+          <div class="boot-bar"><i></i></div>
+          <p class="boot-status" id="bootStatus">Preparing WebGL 2…</p>
+          <p class="boot-note">
+            Built for iPhone Safari — add to Home Screen for full-screen play.
+          </p>
+        </div>
+      </div>
+
+      <!-- Game UI is mounted here by src/ui/Ui.js -->
+      <div id="ui" aria-live="polite"></div>
+    </div>
+
+  </body>
+</html>
