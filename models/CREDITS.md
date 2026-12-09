@@ -214,6 +214,75 @@ affiliation or endorsement is implied by the car names.
 - **Notes:** The source has no steering wheel; the driver is placed at a measured seat position.
 - **Attribution:** this credit must remain with the distributed game.
 
+## Authored town buildings (`buildings/`)
+
+Placed by `src/world/HouseLots.js` and `src/world/AuthoredBuildings.js`; built reproducibly from
+the downloaded originals by `scripts/buildings/import_building.py` (settings in
+`scripts/buildings/building_configs.py`). Each GLB holds a near (`lod0`) and a distant (`lod1`)
+version and carries its title, author, licence and source in its scene extras (`building.credit`)
+and glTF `asset.copyright`. Per CC BY 4.0 these credits must stay with the distributed game; no
+endorsement by the authors is implied.
+
+Common modifications for the three houses: the source's landscaped plot is removed (terrain,
+lawns and paving outside the house, distant and baked-in garden trees, photographic backdrops and
+horizon cards) together with small interior decor (cups, vases, lamps, rugs, taps); the baked
+lighting is kept as base colour but no longer emitted, so the game's sun and night lighting apply;
+real glass transmission is replaced by blended glass; window jambs are decimated; meshes are joined
+per material, coplanar faces merged, the ground floor moved to y = 0 with the street front on +Z;
+textures resized from 2048 px to 1024 px WebP; Draco-compressed. The distant version is the same
+model with interior faces removed and collapsed to about 4k triangles.
+
+### onyx-gallery-house.glb
+
+- **Asset:** "Onyx Gallery House - Baked"
+- **Author:** Amirchyk — https://sketchfab.com/amirchyk
+- **Source:** https://sketchfab.com/3d-models/onyx-gallery-house-baked-4eb89aadfdae4b049b7df87ff371b74e
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- **Original:** 11.8 MB GLB, 155 meshes, 76,382 triangles, 28 materials, 21 images (2048 px baked-light atlases).
+- **Modifications:** as above, and the paved front path and terrace slab that ran out into the
+  garden are removed. Result 12.8 × 14.0 m, 7.3 m tall; 38,360 + 3,998 (distant) triangles, 3 WebP
+  textures, 0.51 MB.
+
+### sable-atelier.glb
+
+- **Asset:** "Sable Atelier - Baked"
+- **Author:** Amirchyk — https://sketchfab.com/amirchyk
+- **Source:** https://sketchfab.com/3d-models/sable-atelier-baked-d2022d1750a542d186a6518fb4624cdc
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- **Original:** 9.7 MB GLB, 84 meshes, 98,358 triangles, 26 materials, 15 images (2048 px atlases).
+- **Modifications:** as above, and the furniture seen through the windows is collapsed to 30 % of its
+  triangles. Result 12.8 × 12.7 m, 6.7 m tall; 26,818 + 3,512 triangles, 4 WebP textures, 0.48 MB.
+
+### copperleaf-cottage.glb
+
+- **Asset:** "Copperleaf Cottage - Baked"
+- **Author:** Amirchyk — https://sketchfab.com/amirchyk
+- **Source:** https://sketchfab.com/3d-models/copperleaf-cottage-baked-bc1b0a5c75d147c681bfdac406b953c6
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- **Original:** 19.0 MB GLB, 209 meshes, 151,456 triangles, 27 materials, 26 images (2048 px atlases).
+- **Modifications:** as above; branches of the plot's maples baked into the house meshes are cut out
+  by region and by loose-strip detection, and the distant version keeps the whole shell (its porch
+  and lean-to sit inside the footprint). The baked atlas is dark on the back and sides where the
+  source's light did not reach. Result 10.95 × 10.0 m, 9.3 m tall; 48,877 + 4,050 triangles,
+  4 WebP textures, 0.60 MB.
+
+### hospital.glb
+
+- **Asset:** "Hospital enviroment prop" (original spelling)
+- **Author:** Rodrigo Moraes — https://sketchfab.com/rodrigomoraes174
+- **Source:** https://sketchfab.com/3d-models/hospital-enviroment-prop-a066eda0d51341fdaad081f04bae15cf
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- **Original:** 4.8 MB GLB (the supplied copy was 38,540 bytes short; the only data lost were the
+  normals of the window-glass mesh, recomputed on import), 32 meshes, 92,444 triangles, 13 untextured
+  "clay" materials.
+- **Modifications:** the ground plane, site hoarding, container, rubble and the facade lettering (it
+  names a real institution) are removed; the glazing gets a dark glass finish; joined per material,
+  ground floor at y = 0, entrance front on +Z; Draco-compressed; distant version collapsed to
+  19,994 triangles. Collision blocks, the forecourt and the entrance point are recorded in the
+  extras. Result 95.8 × 62.8 m (main block 80 × 56.5 m), 15 m to the chapel cross; 62,382 +
+  19,994 triangles, no textures, 0.55 MB. In Choctaw, which maps a clinic but no hospital, it stands
+  on open land across NE 23rd Street from the clinic and is where a hospitalised player wakes.
+
 ## Original factory-form vehicle modules
 
 `src/entities/MonteCarloModel.js` and `src/entities/ViragoModel.js` are original

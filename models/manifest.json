@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-27T17:47:44.024Z",
+  "generatedAt": "2026-12-09T20:42:36.826Z",
   "models": {
     "character-man-opt": {
       "name": "character-man-opt",
@@ -88,6 +88,199 @@
       },
       "compression": "KHR_draco_mesh_compression",
       "importedAt": "2026-11-27T17:58:39.932Z",
+      "lods": [],
+      "warnings": []
+    },
+    "onyx-gallery-house": {
+      "name": "onyx-gallery-house",
+      "category": "buildings",
+      "file": "buildings/onyx-gallery-house.glb",
+      "bytes": 507840,
+      "sha256": "f44c87d475ffe09970e2dc0efd4f3c99800cbc387c1dd91c8c6cef32ea1a7975",
+      "triangles": 42358,
+      "meshes": 11,
+      "nodes": 13,
+      "materials": [
+        "Baked-light-03-1",
+        "Baked-light-04-1",
+        "Baked-light-05-1",
+        "Surface-006-Glass",
+        "Surface-013-Morax-polished-Metal",
+        "Surface-024-Morax-polished-Steel"
+      ],
+      "hasPbr": true,
+      "animations": [],
+      "skins": 0,
+      "images": [
+        {
+          "name": "Image_2",
+          "mimeType": "image/webp",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp"
+        },
+        {
+          "name": "Image_3",
+          "mimeType": "image/webp",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp"
+        },
+        {
+          "name": "Image_4",
+          "mimeType": "image/webp",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp"
+        }
+      ],
+      "generator": "Khronos glTF Blender I/O v5.0.21",
+      "provenance": null,
+      "importedAt": "2026-12-09T20:42:36.382Z",
+      "lods": [],
+      "warnings": []
+    },
+    "sable-atelier": {
+      "name": "sable-atelier",
+      "category": "buildings",
+      "file": "buildings/sable-atelier.glb",
+      "bytes": 479152,
+      "sha256": "16cb5ce4076573915d184aa53de3d926f45cd70f084958ed5d55201df867c4b5",
+      "triangles": 30330,
+      "meshes": 12,
+      "nodes": 14,
+      "materials": [
+        "Baked-light-01-1",
+        "Baked-light-02-1",
+        "Baked-light-03-1",
+        "Surface-004-Glass",
+        "Surface-012-Morax-polished-Metal",
+        "Surface-013-Morax-polished-Onyx",
+        "Surface-016-Morax-polished-Steel"
+      ],
+      "hasPbr": true,
+      "animations": [],
+      "skins": 0,
+      "images": [
+        {
+          "name": "Image_0",
+          "mimeType": "image/webp",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp"
+        },
+        {
+          "name": "Image_1",
+          "mimeType": "image/webp",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp"
+        },
+        {
+          "name": "Image_2",
+          "mimeType": "image/webp",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp"
+        },
+        {
+          "name": "Image_9",
+          "mimeType": "image/webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp"
+        }
+      ],
+      "generator": "Khronos glTF Blender I/O v5.0.21",
+      "provenance": null,
+      "importedAt": "2026-12-09T20:42:36.542Z",
+      "lods": [],
+      "warnings": []
+    },
+    "copperleaf-cottage": {
+      "name": "copperleaf-cottage",
+      "category": "buildings",
+      "file": "buildings/copperleaf-cottage.glb",
+      "bytes": 595040,
+      "sha256": "de7590a8eecaace3ae66e7193f34a541d04152b21a21c03743c5923d0d1a1675",
+      "triangles": 52927,
+      "meshes": 12,
+      "nodes": 14,
+      "materials": [
+        "Baked-light-04-1",
+        "Baked-light-05-1",
+        "Baked-light-06-1",
+        "Baked-light-07-1",
+        "Surface-008-Glass",
+        "Surface-024-Morax-polished-Steel"
+      ],
+      "hasPbr": true,
+      "animations": [],
+      "skins": 0,
+      "images": [
+        {
+          "name": "Image_3",
+          "mimeType": "image/webp",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp"
+        },
+        {
+          "name": "Image_4",
+          "mimeType": "image/webp",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp"
+        },
+        {
+          "name": "Image_5",
+          "mimeType": "image/webp",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp"
+        },
+        {
+          "name": "Image_6",
+          "mimeType": "image/webp",
+          "width": 1024,
+          "height": 1024,
+          "format": "webp"
+        }
+      ],
+      "generator": "Khronos glTF Blender I/O v5.0.21",
+      "provenance": null,
+      "importedAt": "2026-12-09T20:42:36.680Z",
+      "lods": [],
+      "warnings": []
+    },
+    "hospital": {
+      "name": "hospital",
+      "category": "buildings",
+      "file": "buildings/hospital.glb",
+      "bytes": 545572,
+      "sha256": "7a1be398ae3ac9b80f3aee22feb37408ce10f86f794d3267472c29729f21234e",
+      "triangles": 82376,
+      "meshes": 20,
+      "nodes": 22,
+      "materials": [
+        "Clay_Alvenaria",
+        "Clay_Claustro",
+        "Clay_Embasamento",
+        "Clay_Esquadrias",
+        "Clay_Ferro_Escuro",
+        "Clay_Interior_Escuro",
+        "Clay_Molduras",
+        "Clay_Patio",
+        "Clay_Telhado",
+        "Clay_Vidro_Neutro"
+      ],
+      "hasPbr": false,
+      "animations": [],
+      "skins": 0,
+      "images": [],
+      "generator": "Khronos glTF Blender I/O v5.0.21",
+      "provenance": null,
+      "importedAt": "2026-12-09T20:42:36.825Z",
       "lods": [],
       "warnings": []
     }
