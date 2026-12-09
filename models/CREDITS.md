@@ -46,6 +46,174 @@
 - **Runtime:** `src/entities/AuthoredVehicle.js`; Draco decoder in `public/draco/`.
 - **Attribution:** Per CC BY 4.0, this credit must remain with the distributed game. No Ferrari affiliation or endorsement is implied.
 
+## Authored catalog, traffic and police cars (`vehicles/cars/`)
+
+Fifteen third-party car models replace the procedural catalog cars (the
+Ferrari, Monte Carlo and Virago are listed separately). Each ships as one or two
+files built by `scripts/vehicles/import_car.py` (settings in
+`scripts/vehicles/car_configs.py`) and loaded by `src/entities/AuthoredCar.js`:
+`<id>.glb`, the car you drive, buy or preview (about 150,000 triangles at most),
+and `<id>-lod1.glb`, the traffic version (34k to 74k triangles, a handful of draw
+calls; only for cars that appear in traffic).
+
+**Modifications common to every car below:** scaled to the real car's length and
+turned to the game's axes; the four wheels, front-wheel steering pivots, doors
+(where modelled) and the steering wheel separated so they can spin, steer and
+open; hidden duplicates and stray parts removed; materials renamed by role
+(paint, glass, lamps) for paint colours, tint and working lamps; geometry
+reduced with a surface-weighted decimation; textures limited to 2048 px and
+re-encoded as WebP; Draco-compressed. The traffic version also joins the
+moving parts into the body, removes every surface no view from outside the
+car reaches (door shuts, the backs of panels, the engine) and bakes small trim
+materials into vertex colours in matte, gloss and chrome groups.
+None of the authors is affiliated with this project, and no manufacturer
+affiliation or endorsement is implied by the car names.
+
+### crown-victoria-police-2001.glb, crown-victoria-police-2001-lod1.glb
+
+- **Asset:** 2001 Crown Victoria Police Interceptor Game Prop
+- **Author:** 8sianDude — https://sketchfab.com/haoliu95
+- **Source:** https://sketchfab.com/3d-models/2001-crown-victoria-police-interceptor-game-prop-9f30d360cee343efb5a441978ddb57bd
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- **Contents:** 42,362 triangles (0.7 MB); traffic version 34,171 triangles (0.3 MB).
+- **Notes:** The game's police car; its light bar flashes with the siren. Not sold at the dealer.
+- **Attribution:** this credit must remain with the distributed game.
+
+### vw-golf-gti-clubsport-2016.glb, vw-golf-gti-clubsport-2016-lod1.glb
+
+- **Asset:** 2016 Volkswagen Golf GTI Clubsport Mk7
+- **Author:** Ddiaz Design — https://sketchfab.com/ddiaz-design
+- **Source:** https://sketchfab.com/3d-models/2016-volkswagen-golf-gti-clubsport-mk7-492301d401ea4fb7bb1cb63e980051d0
+- **License:** Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0) — https://creativecommons.org/licenses/by-nc-sa/4.0/
+- **Contents:** 92,407 triangles (1.6 MB); traffic version 48,119 triangles (0.7 MB).
+- **Notes:** **ShareAlike:** the modified files are distributed under the same CC BY-NC-SA 4.0 licence. **NonCommercial:** usable only while the game is free and non-commercial.
+- **Attribution:** this credit must remain with the distributed game.
+
+### hyundai-kona.glb, hyundai-kona-lod1.glb
+
+- **Asset:** Hyundai Kona
+- **Author:** GT Cars — https://sketchfab.com/Car2022
+- **Source:** https://sketchfab.com/3d-models/hyundai-kona-343a128d7284471b91e7c4575910722e
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- **Contents:** 149,986 triangles (1.4 MB); traffic version 48,029 triangles (0.6 MB).
+- **Notes:** The steering wheel (about sixty loose pieces) is lifted out around its measured hub so it turns as one.
+- **Attribution:** this credit must remain with the distributed game.
+
+### toyota-hilux-2022.glb, toyota-hilux-2022-lod1.glb
+
+- **Asset:** 2022 Toyota Hilux
+- **Author:** BHP3D — https://sketchfab.com/BHP3D
+- **Source:** https://sketchfab.com/3d-models/2022-toyota-hilux-82bd37c5065040098fb0b86e07fcb959
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- **Contents:** 150,434 triangles (2.0 MB); traffic version 66,768 triangles (0.9 MB).
+- **Notes:** The source faces the other way; it is turned round.
+- **Attribution:** this credit must remain with the distributed game.
+
+### ford-mustang-shelby-gt500.glb, ford-mustang-shelby-gt500-lod1.glb
+
+- **Asset:** Ford Mustang Shelby GT500
+- **Author:** Jiaxing — https://sketchfab.com/saitoyang
+- **Source:** https://sketchfab.com/3d-models/ford-mustang-shelby-gt500-0eaa7a16796540f29461ddae05ecdeb3
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- **Contents:** 149,976 triangles (1.4 MB); traffic version 73,848 triangles (0.7 MB).
+- **Attribution:** this credit must remain with the distributed game.
+
+### toyota-supra-1993.glb, toyota-supra-1993-lod1.glb
+
+- **Asset:** 1993 toyota supra
+- **Author:** ShaheerHashmi — https://sketchfab.com/ShaheerHashmi
+- **Source:** https://sketchfab.com/3d-models/1993-toyota-supra-0c810d1e1fc74f14b9254bba09539f7b
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- **Contents:** 149,960 triangles (1.4 MB); traffic version 48,080 triangles (0.6 MB).
+- **Attribution:** this credit must remain with the distributed game.
+
+### porsche-911-carrera-s-2015.glb, porsche-911-carrera-s-2015-lod1.glb
+
+- **Asset:** 2015 - Porsche 911 Carrera S | Mid-Poly
+- **Author:** chiwei — https://sketchfab.com/chiwei2333
+- **Source:** https://sketchfab.com/3d-models/2015-porsche-911-carrera-s-mid-poly-4cef7c1e22ab40fd937507eae9a62cd8
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- **Contents:** 149,986 triangles (1.9 MB); traffic version 48,362 triangles (0.6 MB).
+- **Attribution:** this credit must remain with the distributed game.
+
+### mercedes-sl63-amg.glb, mercedes-sl63-amg-lod1.glb
+
+- **Asset:** Mersedes-Benz SL63 AMG [Free]
+- **Author:** Black Snow — https://sketchfab.com/BlackSnow02
+- **Source:** https://sketchfab.com/3d-models/mersedes-benz-sl63-amg-free-f7a625e6f5de425e89e84ae2e92cad65
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- **Contents:** 149,590 triangles (1.8 MB); traffic version 56,068 triangles (0.6 MB).
+- **Attribution:** this credit must remain with the distributed game.
+
+### buick-gnx-1987.glb, buick-gnx-1987-lod1.glb
+
+- **Asset:** 1987 Buick Grand National Regal GNX
+- **Author:** snafuj — https://sketchfab.com/snafuj
+- **Source:** https://sketchfab.com/3d-models/1987-buick-grand-national-regal-gnx-4572494cd9cd432e8da50efb5c7a47c9
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- **Contents:** 150,945 triangles (0.9 MB); traffic version 52,982 triangles (0.5 MB).
+- **Attribution:** this credit must remain with the distributed game.
+
+### ford-f100-1967.glb, ford-f100-1967-lod1.glb
+
+- **Asset:** Ford F100 1967
+- **Author:** Lokeig — https://sketchfab.com/lokeig
+- **Source:** https://sketchfab.com/3d-models/ford-f100-1967-a030ed2751d645a59525372498228935
+- **License:** Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) — https://creativecommons.org/licenses/by-nc/4.0/
+- **Contents:** 57,406 triangles (1.4 MB); traffic version 39,993 triangles (0.8 MB).
+- **Notes:** **NonCommercial:** usable only while the game is free and non-commercial.
+- **Attribution:** this credit must remain with the distributed game.
+
+### lincoln-continental-mark-v-1977.glb, lincoln-continental-mark-v-1977-lod1.glb
+
+- **Asset:** Lincoln Continental Mark V
+- **Author:** Barbo — https://sketchfab.com/barbo-autos
+- **Source:** https://sketchfab.com/3d-models/lincoln-continental-mark-v-09587fee473d4b07ac7f10d2a65b47c4
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- **Contents:** 88,663 triangles (1.1 MB); traffic version 43,403 triangles (0.4 MB).
+- **Notes:** The source has no steering wheel or interior behind its blacked-out glass; the driver is placed at a measured seat position.
+- **Notes:** The download holds two copies side by side; only one is used.
+- **Attribution:** this credit must remain with the distributed game.
+
+### pontiac-firebird-1995.glb, pontiac-firebird-1995-lod1.glb
+
+- **Asset:** Pontiac Firebird
+- **Author:** Nieve5677 — https://sketchfab.com/niev
+- **Source:** https://sketchfab.com/3d-models/pontiac-firebird-db88d4f071f44e6ba35bbdd984ee1b9e
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- **Contents:** 148,240 triangles (0.7 MB); traffic version 74,576 triangles (0.6 MB).
+- **Notes:** The source is untextured, so the paint takes any dealer colour; its number plate is removed.
+- **Attribution:** this credit must remain with the distributed game.
+
+### taxi-nyc-1980.glb, taxi-nyc-1980-lod1.glb
+
+- **Asset:** Taxi NYC 1980
+- **Author:** zhe_kan — https://sketchfab.com/zhe_kan
+- **Source:** https://sketchfab.com/3d-models/taxi-nyc-1980-ebb975dca8c64417b9f7be517297f9ad
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- **Contents:** 149,393 triangles (1.2 MB); traffic version 44,069 triangles (0.4 MB).
+- **Notes:** Shown in the game under the model's own fictional "Majesta" badges; the steering wheel is assembled from loose rim and spoke pieces in the source interior.
+- **Attribution:** this credit must remain with the distributed game.
+
+### ford-mustang-hoonicorn-v2.glb
+
+- **Asset:** Hoonicorn V2 Rigged Blender
+- **Author:** RocketGT — https://sketchfab.com/RocketBunnyGT
+- **Source:** https://sketchfab.com/3d-models/hoonicorn-v2-rigged-blender-6d357b4c3fec4cee932d94de83333b40
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- **Contents:** 149,159 triangles (1.2 MB); never seen in traffic, so it has no traffic version.
+- **Attribution:** this credit must remain with the distributed game.
+
+### audi-etron-vision-gt-2018.glb
+
+- **Asset:** 2018 | Audi E-tron Vision Gran Turismo
+- **Author:** kevin (ケビン) — https://sketchfab.com/sohyalebret
+- **Source:** https://sketchfab.com/3d-models/2018-audi-e-tron-vision-gran-turismo-2a9de0433cd94d5086f3dd0365b4a461
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- **Contents:** 141,342 triangles (2.1 MB); never seen in traffic, so it has no traffic version.
+- **Notes:** The source has no steering wheel; the driver is placed at a measured seat position.
+- **Attribution:** this credit must remain with the distributed game.
+
 ## Original factory-form vehicle modules
 
 `src/entities/MonteCarloModel.js` and `src/entities/ViragoModel.js` are original
