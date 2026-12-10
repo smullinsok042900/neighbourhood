@@ -74,6 +74,16 @@ clip (Sophia) is not used.
 - **Source:** https://sketchfab.com/3d-models/sophia-animated-003-animated-3d-woman-dc448c3be0e74f96a55fb475a13433cf
 - **Contents:** 16,475 triangles, one material, 1024 px colour texture; 0.36 MB.
 
+### doctor.glb
+
+- **Asset:** FREE DOWNLOAD: Male surgical doctor working 222
+- **Author:** deep3dstudio — https://sketchfab.com/deep3dstudio
+- **Source:** https://sketchfab.com/3d-models/free-download-male-surgical-doctor-working-222-79e23af07d1243c789b3372c6ec72c27
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- **Contents:** 30,000 triangles (decimated from 99,998), one material, 1024 px colour texture; 0.18 MB.
+- **Notes:** a standing figure by the hospital entrance (`src/world/AuthoredBuildings.js`). Scaled from
+  centimetres to metres with the soles at the origin; the normal map is not used.
+
 ## ferrari.glb (Ferrari 458 Italia)
 
 - **Asset:** Ferrari 458 Italia
@@ -251,6 +261,18 @@ affiliation or endorsement is implied by the car names.
 - **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
 - **Contents:** 141,342 triangles (2.1 MB); never seen in traffic, so it has no traffic version.
 - **Notes:** The source has no steering wheel; the driver is placed at a measured seat position.
+- **Attribution:** this credit must remain with the distributed game.
+
+### ambulance-type3.glb, ambulance-type3-lod1.glb
+
+- **Asset:** Ambulance prop_FBX
+- **Author:** birdf5994 — https://sketchfab.com/birdf5994
+- **Source:** https://sketchfab.com/3d-models/ambulance-prop-fbx-0d26c05579084f8cbf34667a39f380b6
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- **Contents:** 106,627 triangles (1.7 MB); traffic version 47,974 triangles (1.2 MB).
+- **Notes:** the hospital's ambulance (`src/world/HospitalAmbulance.js`), never sold or driven. The upload
+  arrived without the body's own texture, so the body is plain white; its decals, lamps and lettering are
+  the model's own. Built by `scripts/vehicles/import_car.py` like the other cars.
 - **Attribution:** this credit must remain with the distributed game.
 
 ## Authored town buildings (`buildings/`)
