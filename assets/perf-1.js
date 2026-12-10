@@ -1,46 +1,34 @@
 /*
  * Neighbourhood performance patch (perf-1).
- *
- * Loaded by index.html next to the build. It waits for the game, then forces a
- * phone-sized render budget:
- *   - smallest quality tier (no post-processing chain / SMAA render targets)
- *   - 0.7x device-pixel render buffer, self-tuning down to 0.45x
- *   - 5 world chunks instead of 29, short fogged draw distance
- *   - 128 px surface textures instead of 512 px (normal/roughness at 64 px)
- *   - fewer shadows, cars, people and particles
- *   - a watchdog that steps the budget down again if the phone still drops
- *     below 24 fps, and a WebGL context-loss screen instead of a silent crash.
- *
- * It changes nothing on a desktop unless the page asks for ?perf=1.
- * Nothing here writes to the player's save.
+ * Light render budget for weak phones; the player's Graphics choice wins.
+ * ?perf=1 forces it, ?perf=0 disables it.
  */
 (() => {
-  const VERSION = '1.0';
-  const params = new URLSearchParams(location.search);
-  if (params.get('perf') === '0') return;
-
+  const V = '1.1';
+  const q = new URLSearchParams(location.search);
+  if (q.get('perf') === '0') return;
   const ua = navigator.userAgent || '';
-  const isIOS =
+  const ios =
     /iPad|iPhone|iPod/.test(ua) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const coarse = !!window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-  const forced = params.get('perf') === '1';
-  // Phones and tablets only (coarse pointer). A desktop browser keeps the
-  // tier the player chose.
-  const enabled = forced || isIOS || coarse;
-  if (!enabled) return;
-
-  const state = { applied: false, steps: 0, appliedAt: 0, reason: forced ? 'forced' : isIOS ? 'ios' : 'touch' };
-
-  // ---- settings record, so choosing the light tier keeps touch settings ----
-  // The game stores graphics options in IndexedDB (db "neighbourhood", store
-  // "settings", key "graphics"). Game.setQuality replaces that record with
-  // only { quality }, which would silently reset sensitivity and invert-Y.
+  const cores = navigator.hardwareConcurrency || 4;
+  const mem = navigator.deviceMemory || 0;
+  const dpr = window.devicePixelRatio || 1;
+  const weak = ios ? dpr < 3 : coarse && ((mem > 0 && mem <= 4) || cores <= 6);
+  const forced = q.get('perf') === '1';
+  if (!(forced || ios || coarse)) return;
+  const state = {
+    applied: false,
+    skipped: null,
+    steps: 0,
+    reason: forced ? 'forced' : weak ? 'weak-phone' : 'strong-phone',
+  };
   function withDb(fn) {
     return new Promise((resolve) => {
       try {
         if (!('indexedDB' in window)) return resolve(null);
-        const req = indexedDB.open('neighbourhood'); // existing version only
+        const req = indexedDB.open('neighbourhood');
         req.onerror = () => resolve(null);
         req.onblocked = () => resolve(null);
         req.onsuccess = () => {
@@ -61,53 +49,50 @@
       }
     });
   }
-
   function readGraphics() {
-    return withDb((db) =>
-      new Promise((resolve) => {
-        let done = false;
-        const finish = (v) => {
-          if (done) return;
-          done = true;
-          db.close();
-          resolve(v);
-        };
-        const tx = db.transaction('settings', 'readonly');
-        const req = tx.objectStore('settings').get('graphics');
-        req.onsuccess = () => finish(req.result || null);
-        req.onerror = () => finish(null);
-        tx.onabort = () => finish(null);
-      })
+    return withDb(
+      (db) =>
+        new Promise((resolve) => {
+          let done = false;
+          const finish = (v) => {
+            if (done) return;
+            done = true;
+            db.close();
+            resolve(v);
+          };
+          const tx = db.transaction('settings', 'readonly');
+          const req = tx.objectStore('settings').get('graphics');
+          req.onsuccess = () => finish(req.result || null);
+          req.onerror = () => finish(null);
+          tx.onabort = () => finish(null);
+        })
     ).catch(() => null);
   }
-
   function mergeGraphics(patch) {
-    return withDb((db) =>
-      new Promise((resolve) => {
-        let done = false;
-        const finish = (v) => {
-          if (done) return;
-          done = true;
-          db.close();
-          resolve(v);
-        };
-        const tx = db.transaction('settings', 'readwrite');
-        const store = tx.objectStore('settings');
-        const get = store.get('graphics');
-        get.onsuccess = () => store.put({ ...(get.result || {}), ...patch }, 'graphics');
-        tx.oncomplete = () => finish(true);
-        tx.onerror = () => finish(false);
-        tx.onabort = () => finish(false);
-      })
+    return withDb(
+      (db) =>
+        new Promise((resolve) => {
+          let done = false;
+          const finish = (v) => {
+            if (done) return;
+            done = true;
+            db.close();
+            resolve(v);
+          };
+          const tx = db.transaction('settings', 'readwrite');
+          const store = tx.objectStore('settings');
+          const get = store.get('graphics');
+          get.onsuccess = () => store.put({ ...(get.result || {}), ...patch }, 'graphics');
+          tx.oncomplete = () => finish(true);
+          tx.onerror = () => finish(false);
+          tx.onabort = () => finish(false);
+        })
     ).catch(() => false);
   }
-
-  const CHUNK = 240; // world chunk edge in metres (src/world/Geo.js)
+  const CHUNK = 240;
   const TUNED = {
     resolutionScale: 0.7,
     maxDpr: 1,
-    // No sun shadow pass: it renders every building and tree a second time,
-    // which is the single largest draw-call cost on a phone.
     shadows: false,
     shadowMapSize: 512,
     shadowDistance: 34,
@@ -126,8 +111,6 @@
     chunkRadius: 1,
     particleBudget: 260,
   };
-
-  // ------------------------------------------------------------- textures
   function shrinkTex(tex, size) {
     try {
       if (!tex || !tex.image) return false;
@@ -142,24 +125,21 @@
       ctx.drawImage(img, 0, 0, size, size);
       tex.image = c;
       tex.anisotropy = 1;
-      tex.dispose(); // release the big GPU copy
-      tex.needsUpdate = true; // upload the small one on the next frame
+      tex.dispose();
+      tex.needsUpdate = true;
       return true;
     } catch {
       return false;
     }
   }
-
   function shrinkSet(set) {
     if (!set || set.__nbShrunk) return;
     set.__nbShrunk = true;
-    let any = false;
-    any = shrinkTex(set.map, 128) || any;
+    let any = shrinkTex(set.map, 128);
     any = shrinkTex(set.normalMap, 64) || any;
     any = shrinkTex(set.roughnessMap, 64) || any;
     if (any && set.size) set.size = 128;
   }
-
   function hookTextures(game) {
     const tex = game.lib && game.lib.textures;
     if (!tex || tex.__nbPerf) return;
@@ -170,21 +150,16 @@
       shrinkSet(set);
       return set;
     };
-    // Anything already generated before we attached.
     try {
       for (const set of tex.cache.values()) shrinkSet(set);
     } catch {
-      /* cache shape changed: the hook still covers later surfaces */
     }
   }
-
-  // ------------------------------------------------------------ the budget
   function applyBudget(game) {
     const engine = game.engine;
     if (!engine || !engine.preset || !engine.adaptive) return;
     const preset = engine.preset;
     Object.assign(preset, TUNED);
-
     engine.adaptive.preset = preset;
     engine.adaptive.scale = preset.resolutionScale;
     engine.adaptive.min = 0.5;
@@ -198,19 +173,16 @@
     engine.applyShadowSettings && game.sky && engine.applyShadowSettings(game.sky.sun);
     if (!preset.shadows) {
       engine.renderer.shadowMap.enabled = false;
-      // Shadow on/off needs fresh shader programs.
       engine.scene.traverse((o) => {
         const mats = Array.isArray(o.material) ? o.material : [o.material];
         for (const m of mats) if (m) m.needsUpdate = true;
       });
     }
     engine.resize();
-
     game.world && game.world.setQuality(preset);
     game.traffic && game.traffic.setDensity(preset.trafficDensity);
     if (game.peds) {
       game.peds.setDensity(preset.pedDensity);
-      // One authored 73k-triangle body near the player at most.
       game.peds.maxAuthored = 1;
       game.peds.authoredRadius = 14;
     }
@@ -218,9 +190,7 @@
     hookTextures(game);
     trimActors(game);
     rebuildWorld(game);
-
     state.applied = true;
-    state.appliedAt = Date.now();
     state.preset = {
       dpr: engine.renderer.getPixelRatio(),
       viewDistance: preset.viewDistance,
@@ -228,44 +198,56 @@
       shadows: preset.shadows,
     };
     console.info(
-      `[perf] v${VERSION} (${state.reason}) · dpr ${engine.renderer.getPixelRatio().toFixed(2)} · ` +
+      `[perf] v${V} (${state.reason}) · dpr ${engine.renderer.getPixelRatio().toFixed(2)} · ` +
         `view ${preset.viewDistance} m · chunks ${preset.chunkRadius} · postFx ${!!engine.composer}`
     );
   }
-
+  async function decideBudget(game) {
+    if (forced) {
+      try {
+        await game.setQuality('low');
+      } catch {
+      }
+      applyBudget(game);
+      return;
+    }
+    const saved = await readGraphics();
+    const chosen = saved && saved.quality;
+    if (chosen) {
+      if (chosen === 'low') applyBudget(game);
+      else {
+        state.skipped = `saved ${chosen}`;
+        console.info(`[perf] v${V}: keeping the saved ${chosen} tier`);
+      }
+      return;
+    }
+    if (!weak) {
+      state.skipped = 'strong phone';
+      console.info(`[perf] v${V}: strong phone, keeping the automatic tier`);
+      return;
+    }
+    try {
+      await game.setQuality('low');
+    } catch {
+    }
+    await mergeGraphics({ ...(saved || {}), quality: 'low' });
+    applyBudget(game);
+  }
   async function waitForGame() {
     for (let i = 0; i < 2400; i++) {
       const g = window.__game;
-      if (g && g.engine && g.lib) {
-        try {
-          hookTextures(g); // start shrinking before boot uploads anything
-        } catch {
-          /* retry below */
-        }
-        if (g._booted) {
-          // Use the lightest preset first (this also stops the post chain
-          // being created on the next launch), then tighten it. Merge the
-          // saved options back so sensitivity and invert-Y survive.
-          const savedGraphics = await readGraphics();
-          try {
-            if (g.setQuality) await g.setQuality('low');
-          } catch {
-            /* keep the current tier */
-          }
-          if (savedGraphics) await mergeGraphics({ ...savedGraphics, quality: 'low' });
-          applyBudget(g);
-          // Late materials (interior, garage, cars) appear after boot.
+      if (g && g.engine && g.lib && g._booted) {
+        await decideBudget(g);
+        if (state.applied) {
           setTimeout(() => hookTextures(g), 4000);
           setTimeout(() => hookTextures(g), 15000);
           startWatchdog();
-          return;
         }
+        return;
       }
       await new Promise((r) => setTimeout(r, 100));
     }
   }
-
-  /** Remove cars and people that the lighter budget no longer allows. */
   function trimActors(game) {
     try {
       const t = game.traffic;
@@ -290,15 +272,8 @@
         }
       }
     } catch {
-      /* a different actor shape must not stop the patch */
     }
   }
-
-  /**
-   * Chunks built before the patch carry the old (heavy) triangle counts, so
-   * rebuild the nearby ring once with the light density. The player is in the
-   * menu at this point, so the one-off pause is not visible in gameplay.
-   */
   async function rebuildWorld(game) {
     const w = game.world;
     if (!w || !w.chunks || !w.prime || w.__nbPerfRebuilt) return;
@@ -309,8 +284,6 @@
       for (const c of [...w.chunks.values()]) w._disposeChunk(c);
       w.queue.length = 0;
       await w.prime(x, z);
-      // Keep the centre chunk plus its four neighbours (a 5-chunk plus):
-      // 190 m of fogged view never reaches the diagonal corners.
       const cx = Math.floor(x / CHUNK);
       const cz = Math.floor(z / CHUNK);
       for (const c of [...w.chunks.values()]) {
@@ -321,11 +294,8 @@
       console.warn('[perf] world rebuild skipped', err);
     }
   }
-
-  // ------------------------------------------------------------- watchdog
   let lowHits = 0;
   let watchdog = null;
-
   function startWatchdog() {
     if (watchdog) return;
     watchdog = setInterval(() => {
@@ -345,7 +315,6 @@
       }
     }, 1000);
   }
-
   function stepDown(game) {
     const engine = game.engine;
     const preset = engine.preset;
@@ -357,7 +326,6 @@
       renderer.shadowMap.enabled = false;
       if (game.sky && game.sky.sun) game.sky.sun.castShadow = false;
       if (game.peds) game.peds.maxAuthored = 0;
-      // Shadow on/off needs fresh shader programs.
       engine.scene.traverse((o) => {
         const mats = Array.isArray(o.material) ? o.material : [o.material];
         for (const m of mats) if (m) m.needsUpdate = true;
@@ -387,8 +355,6 @@
     state.preset && (state.preset.dpr = renderer.getPixelRatio());
     console.info(`[perf] step ${state.steps}: dpr ${renderer.getPixelRatio().toFixed(2)}, shadows ${renderer.shadowMap.enabled}`);
   }
-
-  // --------------------------------------------------------- context loss
   function showLost() {
     if (document.getElementById('nbPerfLost')) return;
     const el = document.createElement('div');
@@ -405,7 +371,6 @@
     document.body.appendChild(el);
     el.querySelector('#nbPerfReload').addEventListener('click', () => location.reload());
   }
-
   try {
     const canvas = document.getElementById('scene');
     if (canvas) {
@@ -416,7 +381,6 @@
           try {
             window.__game && window.__game.pause && window.__game.pause();
           } catch {
-            /* ignore */
           }
           showLost();
         },
@@ -428,11 +392,9 @@
       if (/context lost|out of memory|webgl/i.test(msg)) showLost();
     });
   } catch {
-    /* never block boot */
   }
-
   window.__nbPerf = {
-    version: VERSION,
+    version: V,
     state,
     stats() {
       const g = window.__game;
@@ -453,6 +415,5 @@
       };
     },
   };
-
   waitForGame().catch((err) => console.warn('[perf] not applied', err));
 })();
