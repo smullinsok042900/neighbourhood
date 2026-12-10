@@ -35,6 +35,45 @@
   remain; no physical iPhone cost was measured. Existing service-worker delivery needs a cache
   revision and warm-cache update check before calling this deployed.
 
+## Scanned pedestrians (`characters/people/`)
+
+Four scanned people from Renderpeople walk the pavements alongside the tinted
+hero-mesh pedestrians. `scripts/people/import_person.py` bakes the hero's own
+`walk` and `run` clips (from `character-man-opt.glb`, CC0) onto each person's
+skeleton, scales the centimetre source to metres, resizes the colour texture to
+1024 px WebP, drops the normal map and Draco-compresses the mesh. The people's
+geometry, UVs and skin weights are otherwise unchanged. The source's own idle
+clip (Sophia) is not used.
+
+- **Author:** Renderpeople — https://sketchfab.com/renderpeople
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- **Runtime:** `src/entities/PersonModel.js`, used by `src/game/Pedestrians.js`.
+- **Attribution:** these credits must remain with the distributed game.
+
+### carla.glb
+
+- **Asset:** Carla Rigged 001 - Rigged 3D Business Women
+- **Source:** https://sketchfab.com/3d-models/carla-rigged-001-rigged-3d-business-women-acf520f450d14dd799f98a6fede3edf5
+- **Contents:** 19,988 triangles, one material, 1024 px colour texture; 0.40 MB.
+
+### claudia.glb
+
+- **Asset:** Claudia Rigged 002 - 3D Rigged Business Women
+- **Source:** https://sketchfab.com/3d-models/claudia-rigged-002-3d-rigged-business-women-c659bd0accab47c6bbe390cf822a2b92
+- **Contents:** 21,492 triangles, one material, 1024 px colour texture; 0.38 MB.
+
+### eric.glb
+
+- **Asset:** Eric Rigged 001 - Rigged 3D Business Man
+- **Source:** https://sketchfab.com/3d-models/eric-rigged-001-rigged-3d-business-man-a46bc9f67aaa415bb4f3241eef900e7f
+- **Contents:** 20,542 triangles, one material, 1024 px colour texture; 0.36 MB.
+
+### sophia.glb
+
+- **Asset:** Sophia Animated 003 - Animated 3D Woman
+- **Source:** https://sketchfab.com/3d-models/sophia-animated-003-animated-3d-woman-dc448c3be0e74f96a55fb475a13433cf
+- **Contents:** 16,475 triangles, one material, 1024 px colour texture; 0.36 MB.
+
 ## ferrari.glb (Ferrari 458 Italia)
 
 - **Asset:** Ferrari 458 Italia
