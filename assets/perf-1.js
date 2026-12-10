@@ -24,14 +24,13 @@
     /iPad|iPhone|iPod/.test(ua) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const coarse = !!window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-  const mem = navigator.deviceMemory || 0;
-  const lowMemory = mem > 0 && mem <= 4;
   const forced = params.get('perf') === '1';
-  // Phones only. A desktop browser keeps the tier the player chose.
-  const enabled = forced || isIOS || (coarse && lowMemory);
+  // Phones and tablets only (coarse pointer). A desktop browser keeps the
+  // tier the player chose.
+  const enabled = forced || isIOS || coarse;
   if (!enabled) return;
 
-  const state = { applied: false, steps: 0, appliedAt: 0, reason: forced ? 'forced' : isIOS ? 'ios' : 'low-memory' };
+  const state = { applied: false, steps: 0, appliedAt: 0, reason: forced ? 'forced' : isIOS ? 'ios' : 'touch' };
 
   // ---- settings record, so choosing the light tier keeps touch settings ----
   // The game stores graphics options in IndexedDB (db "neighbourhood", store
