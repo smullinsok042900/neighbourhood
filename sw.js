@@ -7,8 +7,9 @@
 // v7 revalidates the page on every launch, so a new build shows at once rather than
 // after the host's ten-minute HTTP cache expires.
 // v8 carries county-jail-1.js to installed copies, which cache the shell once.
+// v9 carries perf-1.js and the phone performance budget.
 // Cache activation leaves IndexedDB profiles/photos untouched.
-const CACHE = 'neighbourhood-v8';
+const CACHE = 'neighbourhood-v9';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
