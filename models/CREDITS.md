@@ -263,6 +263,17 @@ affiliation or endorsement is implied by the car names.
 - **Notes:** The source has no steering wheel; the driver is placed at a measured seat position.
 - **Attribution:** this credit must remain with the distributed game.
 
+### vw-golf-mk4-2001.glb
+
+- **What:** the owner's red Volkswagen Golf Mk4 (three-door), the "My Golf" in the owner's garage.
+- **Source:** supplied by the game's owner as their own model (a single fused, textured mesh); used at the owner's request.
+- **Modifications:** the four wheels cut out of the fused mesh by position (`scripts/vehicles/prep_golf_mk4.py`, Mk4 three-door
+  dimensions, 195/65 R15 tyres) so they spin and steer, with dark wheel-well drums behind them; scaled to the Mk4's 4.149 m
+  length. `scripts/vehicles/detail_golf_mk4_rear.py` then adds a stock Mk4 GTI's rear end, modelled here: tail lamps with
+  clear reverse sections (they light with the brakes), a body-coloured bumper over a black valance, a blank plate, chrome
+  roundel, GTI and VR6 badges and the tailgate handle, and tints the glass dark. Built by `scripts/vehicles/import_car.py`
+  (84k triangles, one 1024 px WebP texture, Draco). The plate is left blank. Not used in traffic.
+
 ### ambulance-type3.glb, ambulance-type3-lod1.glb
 
 - **Asset:** Ambulance prop_FBX
